@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#132743">
   <title>Arcane Dominion · Emerald Crown Valley</title>
   <link rel="icon" href="/arcane/crest.svg">
-  <script type="module" crossorigin src="/arcane/assets/index-B_DYmjx6.js"></script>
-  <link rel="stylesheet" crossorigin href="/arcane/assets/index-IktAS37S.css">
+  <script type="module" crossorigin src="/arcane/assets/index-BuTgVljr.js"></script>
+  <link rel="stylesheet" crossorigin href="/arcane/assets/index-vz81OInt.css">
 </head>
 <body>
   <canvas id="view" aria-label="Battle in Emerald Crown Valley. Press Escape for controls." tabindex="0"></canvas>
@@ -26,7 +26,12 @@
     </button>
     <div id="match" hidden><button id="matchline" title="Toggle scoreboard" aria-controls="scores"></button><div id="feed"></div></div>
     <div id="life" role="status"></div>
-    <div id="scores" hidden></div>
+    <canvas id="minimap" width="432" height="432" role="img" aria-label="Valley map with north up, castles, allies and visible enemies"></canvas>
+    <section id="scores" aria-label="Match scoreboard" hidden>
+      <header><small id="scoreMode"></small><strong id="scoreTitle"></strong><span id="scoreTime"></span></header>
+      <div id="standings"></div>
+      <footer id="scoreNote"></footer>
+    </section>
     <div id="tags"><div id="targetHealth" class="tag" hidden><small></small><div class="meter"><i></i></div></div></div>
     <div id="reticle" aria-hidden="true"></div>
     <div id="notice" role="status"></div>
@@ -117,10 +122,11 @@
     </div>
   </dialog>
   <dialog id="browser">
-    <div class="location">Arcane Dominion · Online</div>
-    <h2>Server browser</h2>
+    <div class="location" id="population">Arcane Dominion · Online</div>
+    <h2>Multiplayer</h2>
     <button id="share" hidden>Copy server link</button>
     <p id="localOnly" hidden>Run Host Online.cmd to invite friends over the internet.</p>
+    <div class="directory"><section>
     <label>Knight name <input id="playername" maxlength="18" placeholder="Knight" autocomplete="off"></label>
     <div class="location">Open lobbies</div>
     <p id="connection" role="status">Connecting…</p>
@@ -134,9 +140,16 @@
       <label>Lobby name <input id="roomname" maxlength="32" placeholder="My arena" autocomplete="off"></label>
       <label>Mode <select id="mode"><option value="teams">Team Deathmatch · 10 vs 10</option><option value="ffa">Free for all · 20</option></select></label>
       <label>Invite only <input id="private" type="checkbox"></label>
-      <button id="create" disabled>Host lobby</button>
-      <p>Keep your tab active while hosting. Leaving ends the match. Direct connections may reveal your IP address to other players.</p>
+      <button id="create" disabled>Create match</button>
+      <p>The server stays open until the match ends, even if you leave.</p>
     </form>
+    </section>
+    <aside>
+      <div class="location">Hall of valor</div>
+      <h3>Leaderboard</h3>
+      <p>Top 10 public match scores since the server started. Fewer deaths break ties.</p>
+      <div id="leaders" aria-live="polite"></div>
+    </aside></div>
     <button id="back">Main menu</button>
   </dialog>
   <dialog id="panel">
