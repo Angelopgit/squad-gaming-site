@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#132743">
+  <title>Arcane Dominion · Emerald Crown Valley</title>
+  <link rel="icon" href="/arcane/crest.svg">
+  <script type="module" crossorigin src="/arcane/assets/index-BP4Uy4LO.js"></script>
+  <link rel="stylesheet" crossorigin href="/arcane/assets/index-CUpDgLj-.css">
+</head>
+<body>
+  <canvas id="view" aria-label="Battle in Emerald Crown Valley. Press Escape for controls." tabindex="0"></canvas>
+  <div id="hud">
+
+    <div id="compass" aria-hidden="true"><div id="ticks"></div></div>
+    <button id="online" title="Server browser (M)" aria-label="Server browser">
+      <svg width="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+        <path d="m12 2 4 5-4 5-4-5zM5 22v-4l7-4 7 4v4M5 6l-3 4 3 4 2-3m12-5 3 4-3 4-2-3"/>
+      </svg><span>Multiplayer</span>
+    </button>
+    <button id="wardrobe" title="Loadout (U)" aria-label="Loadout">
+      <svg width="25" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+        <path d="m3 7 7-4 4 5 4-5 7 4-2 6-3-1-1 11-5 2-5-2-1-11-3 1zM8 12l6 5 6-5M8 8l6 5 6-5"/>
+      </svg><span>Loadout</span>
+    </button>
+    <div id="match" hidden><button id="matchline" title="Toggle scoreboard" aria-controls="scores"></button><div id="feed"></div></div>
+    <div id="life" role="status"></div>
+    <div id="scores" hidden></div>
+    <div id="tags"></div>
+    <div id="reticle" aria-hidden="true"></div>
+    <div id="notice" role="status"></div>
+    <button id="menu" aria-label="Pause and controls" title="Pause and controls (Esc)">
+      <svg aria-hidden="true" width="36" viewBox="0 0 40 40" fill="currentColor">
+        <path d="M15 13l3-2v16l-3 2zm7 0 3-2v16l-3 2z"/>
+        <path d="M16 3a17.5 17.5 0 0 0 0 34m8 0a17.5 17.5 0 0 0 0-34" fill="none" stroke="currentColor" stroke-width=".85"/>
+      </svg>
+    </button>
+    <div id="vitals">
+      <svg class="insignia" aria-hidden="true" viewBox="0 0 84 86" fill="currentColor">
+        <path d="M38 12 64 42 38 73 12 42Z" fill="#0e182d" fill-opacity=".83"/>
+        <path d="M42 13 67 42 42 72m-8-59L9 42l25 30" fill="none" stroke="currentColor" stroke-width="1"/>
+        <path d="m38 0 2 14-2 7-2-7zM38 86l-2-15 2-6 2 6zM0 42l9-2 6 2-6 2zM60 42l6-2 16 2-16 2z"/>
+        <path d="m38 18 2 20 9 4-9 3-2 19-2-19-9-3 9-4z"/>
+        <path id="feather" d="M34 39C29 29 19 34 7 24c5 12 15 9 27 15m-5 1-16-5c4 6 11 5 16 5m2 6-12-2c5 5 8 4 12 2m2 1-7 6c4 0 6-3 7-6"/>
+        <use href="#feather" transform="translate(76 0) scale(-1 1)"/>
+      </svg>
+    </div>
+    <div id="skills" aria-label="Spells"></div>
+    <div id="touch">
+      <button id="jump">Jump</button><button id="dodge">Roll</button><button id="parry">Parry</button><button id="guard">Guard</button><button id="strike">Strike</button>
+    </div>
+  </div>
+  <output id="stats" hidden></output>
+  <dialog id="home" aria-labelledby="gameTitle">
+    <div class="homeBody">
+      <div class="brand"><img src="/arcane/crest.svg" alt=""><h1 id="gameTitle"><span>Arcane</span>Dominion</h1></div>
+      <nav aria-label="Main menu">
+        <button id="solo" autofocus>Single player</button>
+        <button id="multiplayer">Multiplayer</button>
+        <button id="train">Training</button>
+        <button id="loadout">Loadout</button>
+        <button id="settings">Settings</button>
+      </nav>
+    </div>
+    <div id="valley"><span>Emerald Crown Valley</span></div>
+  </dialog>
+  <dialog id="skirmish" aria-labelledby="soloTitle">
+    <div class="location">Single player</div>
+    <h2 id="soloTitle">Battle setup</h2>
+    <div id="lineup" aria-live="polite"></div>
+    <fieldset>
+      <legend>Blue · Your team</legend>
+      <label>Allied bots <select id="allies"></select></label>
+      <label>Ally difficulty <select id="allyLevel"></select></label>
+    </fieldset>
+    <fieldset>
+      <legend>Red · Opponents</legend>
+      <label>Enemy bots <select id="enemies"></select></label>
+      <label>Enemy difficulty <select id="enemyLevel"></select></label>
+    </fieldset>
+    <p id="objective"></p>
+    <button id="fight">Start battle</button><button id="cancelSetup">Back</button>
+  </dialog>
+  <dialog id="armory" aria-labelledby="armoryTitle">
+    <div id="fitting">
+      <div id="stage">
+        <canvas id="portrait" tabindex="0" aria-label="Character preview. Drag or use arrow keys to rotate."></canvas>
+        <div class="turntable">
+          <button id="turnLeft" aria-label="Turn left">↶</button>
+          <button id="zoomHero">Close-up</button>
+          <button id="turnRight" aria-label="Turn right">↷</button>
+        </div>
+      </div>
+      <section>
+        <div class="location" id="armoryTitle">Loadout</div>
+        <h2 id="champion" aria-live="polite"></h2>
+        <div id="kitTabs" role="group" aria-label="Loadout categories">
+          <button aria-controls="lineage">Character</button>
+          <button aria-controls="gear">Equipment</button>
+          <button aria-controls="grimoire">Spellbook</button>
+        </div>
+        <p id="starter" hidden>Starter gear includes both sets for your race and two finishes per piece.</p>
+        <div id="lineage">
+        <div id="roster" role="group" aria-label="Characters"></div>
+        </div>
+        <div id="gear" role="group" aria-label="Equipment and skins">
+          <div class="gearRow gearHeading" aria-hidden="true"><span>Slot</span><span>Item</span><span>Skin</span></div>
+        </div>
+        <div id="grimoire">
+          <div id="runes" role="group" aria-label="Equipped spells"></div>
+          <p id="chooseSpell"></p>
+          <div id="library" role="group" aria-label="Available spells"></div>
+        </div>
+        <div id="kitActions"><button id="equip">Equip</button><button id="signature">Original set</button><button id="cancelLook">Back</button></div>
+      </section>
+    </div>
+  </dialog>
+  <dialog id="browser">
+    <div class="location">Arcane Dominion · Online</div>
+    <h2>Server browser</h2>
+    <button id="share" hidden>Copy server link</button>
+    <p id="localOnly" hidden>Run Host Online.cmd to invite friends over the internet.</p>
+    <label>Knight name <input id="playername" maxlength="18" placeholder="Knight" autocomplete="off"></label>
+    <div class="location">Open lobbies</div>
+    <p id="connection" role="status">Connecting…</p>
+    <div id="rooms"></div>
+    <form id="joinform">
+      <input id="code" aria-label="Lobby code" maxlength="8" placeholder="Lobby code" required autocomplete="off">
+      <button id="join" disabled>Join by code</button>
+    </form>
+    <div class="location">New lobby</div>
+    <form id="hostform">
+      <label>Lobby name <input id="roomname" maxlength="32" placeholder="My arena" autocomplete="off"></label>
+      <label>Mode <select id="mode"><option value="teams">Team battle · 10 vs 10</option><option value="ffa">Free for all · 20</option></select></label>
+      <label>Invite only <input id="private" type="checkbox"></label>
+      <button id="create" disabled>Host lobby</button>
+      <p>Keep your tab active while hosting. Leaving ends the match. Direct connections may reveal your IP address to other players.</p>
+    </form>
+    <button id="back">Main menu</button>
+  </dialog>
+  <dialog id="panel">
+    <div class="location">Emerald Crown Valley</div>
+    <h2 id="title">Battle paused</h2>
+    <div id="roominfo" hidden>
+      <div id="connectiontype"></div>
+      <button id="invite" hidden>Copy lobby link</button><button id="copy">Copy code</button><button id="leave">Leave lobby</button>
+      <p>Hold Tab or tap the match clock for scores. The match continues while this menu is open.</p>
+    </div>
+    <button id="browse">Server browser · M</button>
+    <button id="customize">Loadout · U</button>
+    <button id="changeBots">Battle setup</button>
+    <div id="help">
+      <div id="resources"></div>
+      <dl>
+        <dt>Move · Sprint · Jump</dt><dd>WASD · Shift · Space</dd>
+        <dt>Look · Zoom</dt><dd>Drag or arrows · Scroll</dd>
+        <dt>Lock on</dt><dd>Middle click or T</dd>
+        <dt>Strike · Charge</dt><dd>Tap or hold left click / J</dd>
+        <dt>Guard · Parry</dt><dd>Right click or K · Q</dd>
+        <dt>Dodge</dt><dd>Ctrl or C</dd>
+        <dt>Hide HUD · Performance</dt><dd>H · P</dd>
+      </dl>
+      <div id="spellbook"></div>
+      <p>Parry just before a hit, then strike to counter.</p>
+      <p class="touch-help">Drag left to move and right to look. Hold Strike to charge.</p>
+    </div>
+    <label>Enemy difficulty <select id="level"></select></label>
+    <label>Reduce motion and flashes <input type="checkbox" id="reduce"></label>
+    <label>Practice · B · Resets the valley <input type="checkbox" id="practice"></label>
+    <details>
+      <summary>Sound</summary>
+      <label>Music <input type="range" id="music" value="60"></label>
+      <label>Effects <input type="range" id="effects" value="85"></label>
+      <label>Ambience <input type="range" id="ambience" value="65"></label>
+      <label>Mute all <input type="checkbox" id="mute"></label>
+    </details>
+    <button id="resume">Resume</button><button id="retry">Fight again</button><button id="toHome">Main menu</button>
+  </dialog>
+  <div id="loading" role="status"><img src="/arcane/crest.svg" width="82" alt="">Arcane Dominion<small>Entering Emerald Crown Valley</small></div>
+</body>
+</html>
