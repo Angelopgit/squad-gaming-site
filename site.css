@@ -27,6 +27,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible { outline:2px solid v
 .world { position:relative; overflow:hidden; isolation:isolate; display:block; background:#07111e }
 .world { height:clamp(385px,40vw,680px) }
 .world img { height:100%; width:100%; object-fit:cover }
+.world img[src$="/kashyyyk.jpg"] { object-position:76% 30% }
+.world img[src$="/geonosis.jpg"] { object-position:50% 20% }
 .caption {
   position:absolute; inset:0; padding:4%; display:flex; flex-direction:column; justify-content:end; align-items:start;
   background:linear-gradient(0deg,#040912ed,transparent 65%),linear-gradient(50deg,#0810198a,transparent 60%);
