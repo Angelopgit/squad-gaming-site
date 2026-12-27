@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#0b0f14">
   <meta property="og:type" content="website">
   <meta property="og:title" content="SWRP | Star Wars Roleplay by Squad Gaming">
-  <meta property="og:description" content="Start as a recruit aboard a Venator. Train with your squad, earn your colors and deploy across five worlds. Watch the 30-second development teaser.">
+  <meta property="og:description" content="Start as a recruit aboard a Venator. Train with your squad, earn your colors and deploy across five worlds.">
   <meta property="og:url" content="https://squadgaming.net/">
   <meta property="og:image" content="https://squadgaming.net/assets/swrp.jpg">
   <meta property="og:image:alt" content="SWRP by Squad Gaming. A formation in a sunlit desert valley.">
@@ -425,7 +425,6 @@ footer { padding: 48px var(--gutter); border-top: 1px solid var(--line); }
         <ul class="platforms reveal">
           <li><span>S&amp;box</span><span class="st live">In development</span></li>
           <li><a href="#updates">Development log ↗</a></li>
-          <li><a class="teaser" href="assets/swrp-teaser.mp4">▶ Watch teaser · 00:30</a></li>
         </ul>
       </div>
       <p class="copy-text reveal">Learn formations, tune your radio and complete basic training to become a Clone Trooper. Your rank, ribbons and service record stay with your character. When the bridge clears a landing, a pilot flies your squad down to one of five worlds.</p>
@@ -519,11 +518,11 @@ footer { padding: 48px var(--gutter); border-top: 1px solid var(--line); }
         <h2>Latest updates</h2>
       </div>
     <article id="dispatch-001" class="dispatch reveal">
-      <a class="screen teaser" href="assets/swrp-teaser.mp4" aria-label="Watch the SWRP development teaser, 30 seconds"><img src="assets/hangar.webp" alt="A gunship in the Venator hangar" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9Z" fill="currentColor"/></svg><span>00:30</span></a>
+      <img src="assets/hangar.webp" alt="A gunship in the Venator hangar" loading="lazy">
       <div>
         <div class="meta"><time datetime="2026-12-27">Dec 27, 2026</time> &nbsp; / &nbsp; Development update 01</div>
         <h3>From hangar to ground</h3>
-        <p>Our first SWRP preview follows a deployment from the Venator to five worlds. In a two-player development test, the pilot and passenger stayed in their seats across all ten crossings.</p>
+        <p>We tested round trips between the Venator and all five deployment worlds. In a two-player development test, the pilot and passenger stayed in their seats across all ten crossings.</p>
         <details><summary>Read the changelog</summary>
           <ul>
             <li><strong>Flight</strong> — Pilots fly the squad out of the hangar, land manually and fly back. This replaces the timed shuttle.</li>
@@ -581,13 +580,6 @@ footer { padding: 48px var(--gutter); border-top: 1px solid var(--line); }
   </section>
 </main>
 
-<dialog id="viewer" aria-label="SWRP teaser">
-  <button class="close" aria-label="Close viewer" autofocus>×</button>
-  <div class="film"><video src="assets/swrp-teaser.mp4" controls playsinline preload="none" poster="assets/swrp.jpg" aria-label="SWRP development teaser"></video>
-    <details><summary>Video description</summary><p>Instrumental score. A formation stands in a desert valley. Development images show a gunship aboard the Venator, the sands of Mos Eisley, waterways on Kashyyyk, a storm on Kamino, the palace on Naboo and a foundry on Geonosis. The SWRP logo appears over the valley.</p></details>
-  </div>
-</dialog>
-
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery" hidden>
   <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
   <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 3L5 8l5 5"/></svg></button>
@@ -611,7 +603,6 @@ footer { padding: 48px var(--gutter); border-top: 1px solid var(--line); }
   const a = document.getElementById('vA'), b = document.getElementById('vB');
   const FADE = 1.4;
   let cur = a, next = b, swapping = false;
-  const viewer = document.getElementById('viewer');
   const pause = document.querySelector('.pause');
   let running = !reduce;
   let visible = true;
@@ -619,9 +610,9 @@ footer { padding: 48px var(--gutter); border-top: 1px solid var(--line); }
     pause.hidden = false;
     pause.textContent = running ? 'Ⅱ' : '▶';
     pause.setAttribute('aria-label', (running ? 'Pause' : 'Play') + ' background video');
-    if (running && visible && !document.hidden && !viewer.open) {
+    if (running && visible && !document.hidden) {
       cur.play().catch(() => {
-        if (cur.paused && visible && !viewer.open && !document.hidden) {
+        if (cur.paused && visible && !document.hidden) {
           running = false;
           syncFilm();
         }
@@ -810,25 +801,6 @@ footer { padding: 48px var(--gutter); border-top: 1px solid var(--line); }
     description.textContent = button.dataset.mission;
   });
 
-  const film = viewer.querySelector('.film');
-  const player = film.querySelector('video');
-
-  for (const link of document.querySelectorAll('.teaser')) {
-    link.onclick = event => {
-      event.preventDefault();
-      viewer.showModal();
-      syncFilm();
-      player.play().catch(() => player.focus());
-    }
-  }
-  viewer.querySelector('.close').onclick = () => viewer.close();
-  viewer.onclick = event => { if (event.target === viewer) viewer.close() }
-  viewer.onclose = () => {
-    player.pause();
-    player.currentTime = 0;
-    film.querySelector('details').open = false;
-    syncFilm();
-  }
   function openUpdate() {
     if (!location.hash.startsWith('#dispatch-')) return;
     const notes = document.getElementById(location.hash.slice(1))?.querySelector('details');
