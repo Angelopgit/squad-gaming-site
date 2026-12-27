@@ -1,0 +1,97 @@
+@font-face { font-family: Michroma; src: url(assets/michroma.woff); font-display: swap }
+:root {
+  --gold:var(--sun);
+  --dim:#c3c1bc;
+  --label:500 .78rem/1.4 var(--f-mono);
+}
+.mark img { display:block; width:clamp(125px,12vw,166px); height:auto }
+body { margin:0 }
+body .nav ul a,body .byline { color:var(--white); text-shadow:0 1px 8px #000 }
+body .nav ul a:hover { color:var(--sun) }
+button { cursor:pointer; color:inherit; border:0; padding:0; background:none }
+button:focus-visible,a:focus-visible,summary:focus-visible { outline:2px solid var(--sun); outline-offset:4px }
+[hidden] { display:none !important }
+.pause {
+  position:absolute; bottom:22px; right:var(--gutter); z-index:3; width:44px; height:44px;
+  border:1px solid #fff5; color:white; font-size:.94rem; background:#0003;
+}
+.pause:hover { background:#fff2 }
+.copy-text,.dispatch p { color:var(--dim); max-width:64ch; font-size:clamp(1rem,1.25vw,1.17rem); margin:24px 0 0 }
+#join .copy-text { margin-inline:auto; max-width:48ch }
+#worlds,article[id] { scroll-margin-top:90px }
+.world h3,.dispatch h3 { font:400 clamp(1.42rem,2.25vw,2.65rem)/1.25 var(--f-display); margin:0 }
+.world p { font-size:1.1rem; margin:0 }
+.caption span,.screen span,.meta { font:var(--label); letter-spacing:.13em; text-transform:uppercase }
+.world .caption span,.meta { color:#efca90 }
+#worlds { margin-top:clamp(44px,6vw,100px) }
+.world,.screen { position:relative; overflow:hidden; isolation:isolate; display:block; background:#07111e }
+.world { height:clamp(385px,40vw,680px) }
+.world img,.screen img { height:100%; width:100%; object-fit:cover }
+.caption {
+  position:absolute; inset:0; padding:4%; display:flex; flex-direction:column; justify-content:end; align-items:start;
+  background:linear-gradient(0deg,#040912ed,transparent 65%),linear-gradient(50deg,#0810198a,transparent 60%);
+}
+.world .caption h3 { margin-top:12px; font-size:clamp(1.7rem,3vw,3.4rem) }
+.caption p { color:white; margin-top:10px }
+.planets { display:flex; flex-wrap:wrap }
+.planets button { flex:1; min-width:112px; min-height:64px; font:var(--label); letter-spacing:.11em; text-transform:uppercase; border-bottom:1px solid var(--line) }
+.planets button:hover,.planets button[aria-pressed=true] { color:var(--gold); background:#ffc67d0a; border-color:var(--gold) }
+details { border-bottom:1px solid var(--line) }
+summary { cursor:pointer; list-style:none; display:flex; align-items:center; min-height:64px; gap:15px; font-weight:600 }
+summary::-webkit-details-marker { display:none }
+summary::after { content:"+"; font:300 1.5rem/1 Arial; margin-left:auto; color:#bfcbd7 }
+details[open]>summary::after { content:"−"; color:var(--gold) }
+details p { padding-bottom:23px; font-size:1rem }
+
+.dispatch { display:grid; margin-top:clamp(34px,4vw,70px); grid-template-columns:1fr 1fr; gap:6%; align-items:start }
+.screen { aspect-ratio:16/9; display:grid; place-items:center }
+.screen img { position:absolute; inset:0; filter:brightness(.78) }
+.screen svg { width:68px; height:68px; border-radius:50%; border:1px solid white; fill:white; z-index:1; padding:20px; background:#03070d94 }
+.screen:hover svg { background:var(--gold); color:var(--void); border-color:var(--gold) }
+.screen span { position:absolute; bottom:14px; right:16px; padding:6px; background:#000a }
+.meta { font-size:.88rem; margin-bottom:20px }
+.dispatch summary { font:var(--label); text-transform:uppercase; letter-spacing:.12em }
+.dispatch details { margin-top:12px; color:var(--dim) }
+.dispatch ul { margin:0; padding-left:20px }
+.dispatch li { margin-bottom:12px }
+.dispatch strong,.dispatch summary { color:white }
+.dispatch details a { display:inline-block; color:var(--gold); margin-bottom:18px; text-decoration:underline }
+
+html:has(dialog[open]) { overflow:hidden }
+dialog { width:min(1160px,94vw); background:none; border:0; color:white; padding:0; overflow:visible }
+dialog::backdrop { background:#020307f5 }
+dialog video { width:100%; max-height:69svh; display:block }
+dialog .close { position:absolute; top:-52px; right:0; width:46px; height:46px; font:2rem/1 Arial; border:1px solid #fff5 }
+.film details { max-height:16svh; overflow:auto }
+.film summary { min-height:44px; font-size:.9rem }
+.film p { margin:0 }
+@media (max-width:900px) {
+  .dispatch { grid-template-columns:1fr; gap:28px }
+  .planets button { min-width:30% }
+  body .nav ul { gap:18px }
+}
+@media (max-width:700px) {
+  .nav .hide-sm { display:none }
+  .platforms li { gap:10px; letter-spacing:.14em }
+  .world .caption { padding:22px }
+  .caption p { font-size:1rem }
+  .hero .byline { letter-spacing:.18em }
+  body .nav { gap:10px }
+  .nav .mark img { width:110px }
+  body .nav ul a { font-size:.65rem; letter-spacing:.09em }
+  body .nav ul { gap:13px }
+  .hero .hero-copy { gap:24px }
+  .hero .hero-copy h1 { font-size:clamp(1.6rem,8.5vw,3.6rem) }
+  .planets button { min-height:50px; font-size:.72rem; letter-spacing:.05em }
+  .pause { bottom:10px }
+  .hero .scroll-cue { display:none }
+}
+@media (max-width:365px) {
+  .nav .mark img { width:94px }
+  body .nav ul { gap:10px }
+  body .nav ul a { font-size:.61rem }
+  .hero .byline { font-size:.65rem }
+}
+@media (max-height:520px) {
+  dialog .close { top:0; z-index:1; background:#0009 }
+}

@@ -3,10 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Squad Gaming SWRP</title>
+<title>SWRP | Star Wars Roleplay · Squad Gaming</title>
+  <meta name="description" content="Star Wars Roleplay (SWRP) is Squad Gaming’s Clone Wars roleplay project for s&amp;box. Explore the Venator, meet the units and follow development across five worlds.">
+  <link rel="canonical" href="https://squadgaming.net/">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0b0f14">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SWRP | Star Wars Roleplay by Squad Gaming">
+  <meta property="og:description" content="Start as a recruit aboard a Venator. Train with your squad, earn your colors and deploy across five worlds. Watch the 30-second development teaser.">
+  <meta property="og:url" content="https://squadgaming.net/">
+  <meta property="og:image" content="https://squadgaming.net/assets/swrp.jpg">
+  <meta property="og:image:alt" content="SWRP by Squad Gaming. A formation in a sunlit desert valley.">
+  <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="preload" as="font" crossorigin href="assets/michroma.woff" type="font/woff">
+<link rel="stylesheet" href="site.css">
 <style>
 /* Layout: a short cinematic reel. Letterboxed open, full-bleed video, a hyperspace
    jump between scenes, then quiet scenes on near-black. */
@@ -21,7 +34,7 @@
   --c41: #8fae74;           /* 41st green */
   --c104: #aab3bd;          /* 104th wolf grey */
   --c21: #b06a86;           /* 21st burgundy */
-  --c91: #c9b45e;           /* 91st recon yellow */
+  --cnavy: #c9b45e;         /* naval gold */
   --cshock: #d6404b;        /* Shock trooper red */
   --cjedi: #9fd0e6;         /* Jedi kyber blue */
   --f-display: "Michroma", "Eurostile", "Arial Black", sans-serif;
@@ -234,7 +247,7 @@ h2 .w > span { display: inline-block; transition: transform 1.2s var(--ease); }
 .faction:hover .scan { opacity: .6; }
 @keyframes scan { to { background-position: 0 120px; } }
 .f501 { --c: var(--c501); } .f212 { --c: var(--c212); } .f41 { --c: var(--c41); } .f104 { --c: var(--c104); }
-.f21 { --c: var(--c21); } .f91 { --c: var(--c91); } .fshock { --c: var(--cshock); } .fjedi { --c: var(--cjedi); }
+.f21 { --c: var(--c21); } .fnavy { --c: var(--cnavy); } .fshock { --c: var(--cshock); } .fjedi { --c: var(--cjedi); }
 @media (max-width: 1000px) {
   .factions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .factions .faction { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
@@ -344,7 +357,7 @@ h2 .w > span { display: inline-block; transition: transform 1.2s var(--ease); }
 
 footer { padding: 48px var(--gutter); border-top: 1px solid var(--line); }
 .foot { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 20px 48px; justify-content: space-between; align-items: baseline; }
-.foot p { margin: 0; font: 400 .64rem/1.8 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #5f5d59; max-width: 72ch; }
+.foot p { margin: 0; font: 400 .64rem/1.8 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dust); max-width: 72ch; }
 
 /* reveal: script applies .pending only to things below the first screen */
 .reveal { transition: opacity 1.3s var(--ease), transform 1.3s var(--ease), filter 1.3s var(--ease); }
@@ -373,10 +386,11 @@ footer { padding: 48px var(--gutter); border-top: 1px solid var(--line); }
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <nav class="nav" id="nav" aria-label="Main">
-  <a class="mark" href="#top">Squad Gaming</a>
+  <a class="mark" href="#top"><img src="assets/squad.svg" width="786" height="200" alt="Squad Gaming"></a>
   <ul>
     <li class="hide-sm"><a href="#about">About</a></li>
-    <li><a href="#factions">Factions</a></li>
+    <li><a href="#factions">Units</a></li>
+    <li><a href="#updates">Updates</a></li>
     <li class="hide-sm"><a href="#legacy">Legacy</a></li>
     <li><a class="join-link" href="#join">Join</a></li>
   </ul>
@@ -385,7 +399,7 @@ footer { padding: 48px var(--gutter); border-top: 1px solid var(--line); }
 <main id="top">
   <header class="hero">
     <div class="hero-media" id="heroMedia">
-      <video id="vA" class="live" src="assets/hero.mp4" poster="assets/hero-poster.jpg" muted playsinline autoplay preload="auto" aria-hidden="true"></video>
+      <video id="vA" class="live" src="assets/hero.mp4" poster="assets/hero-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
       <video id="vB" src="assets/hero.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
     </div>
     <canvas id="dust" aria-hidden="true"></canvas>
@@ -393,10 +407,11 @@ footer { padding: 48px var(--gutter); border-top: 1px solid var(--line); }
       <h1 id="title">Star Wars Roleplay</h1>
       <div class="byline">Brought to you by <b>Squad Gaming</b></div>
       <div class="ctas">
-        <a class="btn primary" href="https://discord.gg/zkC5eEyNXp" target="_blank" rel="noopener">Join the Discord
+        <a class="btn primary" href="https://discord.gg/ttjXHfeYaK" target="_blank" rel="noopener">Join the Discord
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       </div>
     </div>
+    <button class="pause" aria-label="Pause background video" hidden>Ⅱ</button>
     <div class="scroll-cue" aria-hidden="true"></div>
   </header>
 
@@ -406,69 +421,85 @@ footer { padding: 48px var(--gutter); border-top: 1px solid var(--line); }
         <div class="label">About</div>
       </div>
       <div class="about">
-        <p class="reveal">Squad Gaming is a gaming community providing an <em>authentic Star Wars Roleplay</em> experience within Garry&#8217;s&nbsp;Mod, and soon S&amp;box.</p>
+        <p class="reveal"><em>SWRP</em> is Squad Gaming’s Clone Wars roleplay project for s&amp;box. Start as a recruit aboard a Venator, train with your squad and earn your place in a battalion.</p>
         <ul class="platforms reveal">
-          <li><span>Garry&#8217;s Mod</span><span class="st live">Live</span></li>
-          <li><span>S&amp;box</span><span class="st">Coming soon</span></li>
+          <li><span>S&amp;box</span><span class="st live">In development</span></li>
+          <li><a href="#updates">Development log ↗</a></li>
+          <li><a class="teaser" href="assets/swrp-teaser.mp4">▶ Watch teaser · 00:30</a></li>
         </ul>
       </div>
+      <p class="copy-text reveal">Learn formations, tune your radio and complete basic training to become a Clone Trooper. Your rank, ribbons and service record stay with your character. When the bridge clears a landing, a pilot flies your squad down to one of five worlds.</p>
+      <div class="reveal" id="worlds">
+      <div class="world" aria-live="polite">
+        <img src="assets/tatooine.jpg" loading="lazy" width="1280" height="720" alt="Mos Eisley surrounded by open dunes">
+        <div class="caption"><span>In-engine preview</span><h3>Tatooine</h3><p>Patrol the streets of Mos Eisley or head into the open dunes.</p></div>
+      </div>
+      <div class="planets" role="group" aria-label="Explore the deployment worlds">
+        <button aria-pressed="true">Tatooine</button>
+        <button aria-pressed="false" data-alt="The bridges of Tipoca in the rain" data-mission="Cross the exposed causeway to reach Tipoca’s research labs in a storm.">Kamino</button>
+        <button aria-pressed="false" data-alt="Theed’s domes and canals" data-mission="Split your squad between the canal crossings and regroup at the palace.">Naboo</button>
+        <button aria-pressed="false" data-alt="A beach beneath the trees of Kachirho" data-mission="Land on Kachirho Beach and take the canopy walk to the council hall.">Kashyyyk</button>
+        <button aria-pressed="false" data-alt="The spires of Trippa Hive" data-mission="Approach Trippa Hive through the foundry, the central arch or the southern tunnel.">Geonosis</button>
+      </div>
+    </div>
     </div>
   </section>
 
   <section class="scene" id="factions">
     <div class="wrap">
       <div class="reveal">
-        <div class="label">Factions</div>
-        <h2>Choose your battalion</h2>
+        <div class="label">Featured units</div>
+        <h2>Find your unit</h2>
+        <p class="copy-text">After basic training, sign up for battalion tryouts. Some roles require an invitation or additional qualifications.</p>
       </div>
       <div class="factions">
         <article class="faction f501 reveal">
           <i class="scan" aria-hidden="true"></i>
           <span class="num">501st</span>
           <h3>Legion</h3>
-          <span class="lead">Captain Rex · General Skywalker</span>
+          <span class="lead">Assault troops · first through the breach</span>
         </article>
         <article class="faction f212 reveal">
           <i class="scan" aria-hidden="true"></i>
           <span class="num">212th</span>
           <h3>Attack Battalion</h3>
-          <span class="lead">Commander Cody · General Kenobi</span>
+          <span class="lead">Airborne operations and ground support</span>
         </article>
         <article class="faction f41 reveal">
           <i class="scan" aria-hidden="true"></i>
           <span class="num">41st</span>
           <h3>Elite Corps</h3>
-          <span class="lead">Commander Gree · General Unduli</span>
+          <span class="lead">Long patrols and reconnaissance</span>
         </article>
         <article class="faction f104 reveal">
           <i class="scan" aria-hidden="true"></i>
           <span class="num">104th</span>
           <h3>Wolfpack</h3>
-          <span class="lead">Commander Wolffe · General&nbsp;Plo&nbsp;Koon</span>
+          <span class="lead">Recovery and boarding operations</span>
         </article>
         <article class="faction f21 reveal">
           <i class="scan" aria-hidden="true"></i>
           <span class="num">21st</span>
-          <h3>Nova Corps · Galactic Marines</h3>
-          <span class="lead">Commander Bacara · General&nbsp;Ki&#8209;Adi&#8209;Mundi</span>
+          <h3>Nova Corps</h3>
+          <span class="lead">Cold weather and shipboard combat</span>
         </article>
-        <article class="faction f91 reveal">
+        <article class="faction fnavy reveal">
           <i class="scan" aria-hidden="true"></i>
-          <span class="num">91st</span>
-          <h3>Mobile Reconnaissance Corps</h3>
-          <span class="lead">Commander Neyo · General&nbsp;Stass&nbsp;Allie</span>
+          <span class="num">Navy</span>
+          <h3>Bridge Crew</h3>
+          <span class="lead">Coordinate jumps and authorize landings</span>
         </article>
         <article class="faction fshock reveal">
           <i class="scan" aria-hidden="true"></i>
-          <span class="num">Shock</span>
-          <h3>Troopers</h3>
-          <span class="lead">Coruscant Guard · Commander Fox</span>
+          <span class="num">Guard</span>
+          <h3>Coruscant Guard</h3>
+          <span class="lead">Military police and brig duty</span>
         </article>
         <article class="faction fjedi reveal">
           <i class="scan" aria-hidden="true"></i>
           <span class="num">Jedi</span>
           <h3>Order</h3>
-          <span class="lead">Guardians of peace and justice</span>
+          <span class="lead">Invitation only · study holocrons and master saber forms</span>
         </article>
       </div>
     </div>
@@ -476,17 +507,43 @@ footer { padding: 48px var(--gutter); border-top: 1px solid var(--line); }
 
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span class="f501">501st Legion</span><span class="f212">212th Attack Battalion</span><span class="f41">41st Elite Corps</span><span class="f104">104th Wolfpack</span><span class="f21">21st Galactic Marines</span><span class="f91">91st Recon Corps</span><span class="fshock">Shock Troopers</span><span class="fjedi">Jedi Order</span>
-      <span class="f501">501st Legion</span><span class="f212">212th Attack Battalion</span><span class="f41">41st Elite Corps</span><span class="f104">104th Wolfpack</span><span class="f21">21st Galactic Marines</span><span class="f91">91st Recon Corps</span><span class="fshock">Shock Troopers</span><span class="fjedi">Jedi Order</span>
+      <span class="f501">501st Legion</span><span class="f212">212th Attack Battalion</span><span class="f41">41st Elite Corps</span><span class="f104">104th Wolfpack</span><span class="f21">21st Nova Corps</span><span class="fnavy">Bridge Crew</span><span class="fshock">Coruscant Guard</span><span class="fjedi">Jedi Order</span>
+      <span class="f501">501st Legion</span><span class="f212">212th Attack Battalion</span><span class="f41">41st Elite Corps</span><span class="f104">104th Wolfpack</span><span class="f21">21st Nova Corps</span><span class="fnavy">Bridge Crew</span><span class="fshock">Coruscant Guard</span><span class="fjedi">Jedi Order</span>
     </div>
   </div>
+
+  <section class="scene" id="updates">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="label">SWRP development log</div>
+        <h2>Latest updates</h2>
+      </div>
+    <article id="dispatch-001" class="dispatch reveal">
+      <a class="screen teaser" href="assets/swrp-teaser.mp4" aria-label="Watch the SWRP development teaser, 30 seconds"><img src="assets/hangar.webp" alt="A gunship in the Venator hangar" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9Z" fill="currentColor"/></svg><span>00:30</span></a>
+      <div>
+        <div class="meta"><time datetime="2026-12-27">Dec 27, 2026</time> &nbsp; / &nbsp; Development update 01</div>
+        <h3>From hangar to ground</h3>
+        <p>Our first SWRP preview follows a deployment from the Venator to five worlds. In a two-player development test, the pilot and passenger stayed in their seats across all ten crossings.</p>
+        <details><summary>Read the changelog</summary>
+          <ul>
+            <li><strong>Flight</strong> — Pilots fly the squad out of the hangar, land manually and fly back. This replaces the timed shuttle.</li>
+            <li><strong>Worlds</strong> — Tatooine, Kamino, Naboo, Kashyyyk and Geonosis each have distinct routes for events.</li>
+            <li><strong>Smaller changes</strong> — Footsteps change with the surface. Ambient sound softens under cover and stops back aboard the ship.</li>
+            <li><strong>Testing</strong> — These were scripted local tests. Full-server performance and live network conditions still need testing.</li>
+          </ul>
+          <a href="#dispatch-001">Link to this update</a>
+        </details>
+      </div>
+    </article>
+    </div>
+  </section>
 
   <section class="scene" id="legacy">
     <div class="wrap">
       <div class="reveal">
         <div class="label">Legacy</div>
         <h2>Where it all began</h2>
-        <p class="legacy-lede">Classic Star Wars RP with the founding members who built this community.</p>
+        <p class="legacy-lede">These are the players who built Squad Gaming in Garry’s Mod. A decade later, we’re bringing that tradition of roleplay to s&amp;box.</p>
         <p class="legacy-era">2016 &middot; Garry&#8217;s Mod Star Wars RP</p>
       </div>
       <div class="legacy-grid">
@@ -514,25 +571,33 @@ footer { padding: 48px var(--gutter); border-top: 1px solid var(--line); }
       <div class="reveal">
         <div class="label">Enlist</div>
         <h2>Report for duty</h2>
+        <p class="copy-text">Join Squad Gaming on Discord for playtest announcements, development updates and a place to share feedback.</p>
       </div>
       <div class="enlist-cta reveal">
-        <a class="btn primary" href="https://discord.gg/zkC5eEyNXp" target="_blank" rel="noopener">Join the Discord
+        <a class="btn primary" href="https://discord.gg/ttjXHfeYaK" target="_blank" rel="noopener">Join the Discord
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       </div>
     </div>
   </section>
 </main>
 
+<dialog id="viewer" aria-label="SWRP teaser">
+  <button class="close" aria-label="Close viewer" autofocus>×</button>
+  <div class="film"><video src="assets/swrp-teaser.mp4" controls playsinline preload="none" poster="assets/swrp.jpg" aria-label="SWRP development teaser"></video>
+    <details><summary>Video description</summary><p>Instrumental score. A formation stands in a desert valley. Development images show a gunship aboard the Venator, the sands of Mos Eisley, waterways on Kashyyyk, a storm on Kamino, the palace on Naboo and a foundry on Geonosis. The SWRP logo appears over the valley.</p></details>
+  </div>
+</dialog>
+
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery" hidden>
   <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
   <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 3L5 8l5 5"/></svg></button>
-  <figure><img id="lbImg" alt=""><figcaption id="lbCap" hidden></figcaption></figure>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
   <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 3l5 5-5 5"/></svg></button>
 </div>
 
 <footer>
   <div class="foot">
-    <a class="mark" href="#top">Squad Gaming</a>
+    <a class="mark" href="#top"><img src="assets/squad.svg" width="786" height="200" alt="Squad Gaming"></a>
     <p>A fan community. Not affiliated with or endorsed by Lucasfilm Ltd. or The Walt Disney Company. Star Wars and related names are trademarks of their respective owners.</p>
   </div>
 </footer>
@@ -546,16 +611,42 @@ footer { padding: 48px var(--gutter); border-top: 1px solid var(--line); }
   const a = document.getElementById('vA'), b = document.getElementById('vB');
   const FADE = 1.4;
   let cur = a, next = b, swapping = false;
-  const play = v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
-  play(a);
+  const viewer = document.getElementById('viewer');
+  const pause = document.querySelector('.pause');
+  let running = !reduce;
+  let visible = true;
+  const syncFilm = () => {
+    pause.hidden = false;
+    pause.textContent = running ? 'Ⅱ' : '▶';
+    pause.setAttribute('aria-label', (running ? 'Pause' : 'Play') + ' background video');
+    if (running && visible && !document.hidden && !viewer.open) {
+      cur.play().catch(() => {
+        if (cur.paused && visible && !viewer.open && !document.hidden) {
+          running = false;
+          syncFilm();
+        }
+      });
+    } else {
+      a.pause();
+      b.pause();
+    }
+  };
+  pause.onclick = () => { running = !running; syncFilm(); };
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncFilm();
+  }).observe(document.querySelector('.hero'));
+  document.addEventListener('visibilitychange', syncFilm);
+  syncFilm();
   const loop = () => {
-    if (!swapping && cur.duration && cur.currentTime > cur.duration - FADE - 0.1) {
+    if (!cur.paused && !swapping && cur.duration && cur.currentTime > cur.duration - FADE - 0.1) {
       swapping = true;
-      next.currentTime = 0; play(next);
+      next.currentTime = 0;
       next.classList.add('live'); cur.classList.remove('live');
       const old = cur;
       setTimeout(() => { old.pause(); swapping = false; }, FADE * 1000 + 100);
       [cur, next] = [next, cur];
+      syncFilm();
     }
     requestAnimationFrame(loop);
   };
@@ -600,7 +691,7 @@ footer { padding: 48px var(--gutter); border-top: 1px solid var(--line); }
   sizeDust(); addEventListener('resize', sizeDust);
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
   const drawDust = t => {
-    if (heroVisible) {
+    if (heroVisible && running) {
       dctx.clearRect(0, 0, dust.width, dust.height);
       for (const m of motes) {
         m.x += m.vx * m.z; m.y += m.vy * m.z;
@@ -696,9 +787,55 @@ footer { padding: 48px var(--gutter); border-top: 1px solid var(--line); }
     const target = document.querySelector(link.getAttribute('href'));
     if (!target) return;
     e.preventDefault();
-    const go = () => target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    const go = () => {
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      openUpdate();
+      target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    };
     if (reduce || jumping) go(); else hyperspace(go);
   }));
+
+  /* ---------- deployments and dispatches ---------- */
+  const world = document.querySelector('.world');
+  const photo = world.querySelector('img');
+  const description = world.querySelector('p');
+  const planets = document.querySelectorAll('.planets button');
+  planets[0].dataset.alt = photo.alt;
+  planets[0].dataset.mission = description.textContent;
+  planets.forEach(button => button.onclick = () => {
+    planets.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    photo.src = 'assets/' + button.textContent.toLowerCase() + '.jpg';
+    photo.alt = button.dataset.alt;
+    world.querySelector('h3').textContent = button.textContent;
+    description.textContent = button.dataset.mission;
+  });
+
+  const film = viewer.querySelector('.film');
+  const player = film.querySelector('video');
+
+  for (const link of document.querySelectorAll('.teaser')) {
+    link.onclick = event => {
+      event.preventDefault();
+      viewer.showModal();
+      syncFilm();
+      player.play().catch(() => player.focus());
+    }
+  }
+  viewer.querySelector('.close').onclick = () => viewer.close();
+  viewer.onclick = event => { if (event.target === viewer) viewer.close() }
+  viewer.onclose = () => {
+    player.pause();
+    player.currentTime = 0;
+    film.querySelector('details').open = false;
+    syncFilm();
+  }
+  function openUpdate() {
+    if (!location.hash.startsWith('#dispatch-')) return;
+    const notes = document.getElementById(location.hash.slice(1))?.querySelector('details');
+    if (notes) notes.open = true;
+  }
+  addEventListener('hashchange', openUpdate);
+  openUpdate();
 
   /* ---------- legacy lightbox ---------- */
   const shots = [...document.querySelectorAll('.shot')];
@@ -710,16 +847,19 @@ footer { padding: 48px var(--gutter); border-top: 1px solid var(--line); }
     lbImg.style.opacity = 0;
     lbImg.onload = () => { lbImg.style.opacity = 1; };
     lbImg.src = s.dataset.full; lbImg.alt = s.querySelector('img').alt;
-    lbCap.innerHTML = s.dataset.cap;
+    lbCap.textContent = s.dataset.cap;
   };
   const openLb = i => {
     lastFocus = document.activeElement; show(i); lb.hidden = false;
-    requestAnimationFrame(() => lb.classList.add('open'));
+    document.querySelector('main').inert = nav.inert = document.querySelector('footer').inert = true;
     document.getElementById('lbClose').focus();
+    lb.classList.add('open');
   };
   const closeLb = () => {
     lb.classList.remove('open');
-    setTimeout(() => { lb.hidden = true; if (lastFocus) lastFocus.focus(); }, reduce ? 0 : 500);
+    document.querySelector('main').inert = nav.inert = document.querySelector('footer').inert = false;
+    lastFocus?.focus();
+    setTimeout(() => { if (!lb.classList.contains('open')) lb.hidden = true; }, reduce ? 0 : 500);
   };
   shots.forEach((s, i) => s.addEventListener('click', () => openLb(i)));
   document.getElementById('lbClose').addEventListener('click', closeLb);
@@ -727,7 +867,7 @@ footer { padding: 48px var(--gutter); border-top: 1px solid var(--line); }
   document.getElementById('lbNext').addEventListener('click', () => show(idx + 1));
   lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
   addEventListener('keydown', e => {
-    if (lb.hidden) return;
+    if (!lb.classList.contains('open')) return;
     if (e.key === 'Escape') closeLb();
     else if (e.key === 'ArrowLeft') show(idx - 1);
     else if (e.key === 'ArrowRight') show(idx + 1);
