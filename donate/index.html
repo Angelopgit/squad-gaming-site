@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Support the server · Squad Gaming</title>
+<meta name="description" content="Become a Silver or Gold Supporter of Squad Gaming’s roleplay server for s&amp;box. You help pay for the server, and your name carries a silver or gold mark in the game.">
+<link rel="canonical" href="https://squadgaming.net/donate/">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b0f14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Support the server · Squad Gaming">
+<meta property="og:description" content="Silver for $5 a month, Gold for $10 a month. Looks only: nobody gets stronger by paying.">
+<meta property="og:url" content="https://squadgaming.net/donate/">
+<meta property="og:image" content="https://squadgaming.net/assets/swrp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+@font-face { font-family: Michroma; src: url(../assets/michroma.woff); font-display: swap; }
+:root {
+  --void: #050506; --line: #222226; --dust: #a09d96; --dim: #c3c1bc; --white: #f2f0eb; --sun: #c8a46c;
+  --f-display: "Michroma", "Eurostile", "Arial Black", sans-serif;
+  --f-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --gutter: clamp(16px, 5vw, 72px);
+  --ease: cubic-bezier(.2,.7,.1,1);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--void); scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { margin: 0; background: var(--void); color: var(--white); font: 400 1rem/1.65 var(--f-body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--sun); outline-offset: 4px; }
+::selection { background: var(--sun); color: var(--void); }
+.wrap { max-width: 1080px; margin: 0 auto; }
+
+.nav { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: calc(env(safe-area-inset-top, 0px) + 22px) var(--gutter) 22px; }
+.nav img { display: block; width: clamp(110px, 12vw, 166px); height: auto; }
+.nav ul { display: flex; gap: clamp(14px, 3vw, 44px); list-style: none; margin: 0; padding: 0; }
+.nav a { text-decoration: none; }
+.nav ul a { font: 500 .68rem/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; padding-block: 12px; }
+.nav ul a:hover, .nav ul a[aria-current] { color: var(--sun); }
+
+.top { position: relative; padding: calc(80px + clamp(56px, 11vh, 120px)) var(--gutter) clamp(40px, 7vh, 72px); }
+.top::before { content: ""; position: absolute; inset: 0; background: url(../assets/hangar.webp) 50% 40% / cover; opacity: .34; -webkit-mask-image: linear-gradient(#000 30%, transparent); mask-image: linear-gradient(#000 30%, transparent); }
+.top .wrap { position: relative; }
+.label { display: flex; align-items: center; gap: 16px; font: 500 .7rem/1 var(--f-mono); letter-spacing: .26em; text-transform: uppercase; color: var(--dim); }
+.label::before { content: ""; width: 36px; height: 1px; background: var(--sun); }
+h1 { font: 400 clamp(1.7rem, 5vw, 3.6rem)/1.12 var(--f-display); letter-spacing: .02em; text-transform: uppercase; margin: 26px 0 22px; text-wrap: balance; }
+.lead { font-size: clamp(1.08rem, 1.7vw, 1.3rem); line-height: 1.6; color: var(--white); max-width: 56ch; margin: 0; }
+
+section { padding: clamp(26px, 5vh, 48px) var(--gutter); }
+h2 { display: flex; gap: 14px; align-items: baseline; font: 400 clamp(1.05rem, 2vw, 1.4rem)/1.3 var(--f-display); margin: 0 0 6px; }
+h2 span { color: var(--sun); }
+.sub { margin: 0 0 24px; color: var(--dim); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 14px 24px; text-decoration: none; text-align: center; cursor: pointer;
+  font: 500 .76rem/1.3 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; background: none; border: 1px solid #f2f0eb59; border-radius: 0; transition: background .3s var(--ease), color .3s var(--ease), border-color .3s; }
+.btn:hover { background: #f2f0eb14; border-color: var(--white); }
+.btn.primary { background: var(--white); color: var(--void); border-color: var(--white); }
+.btn.primary:hover { background: var(--metal, var(--sun)); border-color: var(--metal, var(--sun)); }
+.btn[aria-disabled] { background: none; color: var(--dust); border-color: var(--line); cursor: default; }
+
+/* whose rank it is */
+.box { border: 1px solid var(--line); background: #0c0c0f; padding: clamp(18px, 3vw, 28px); }
+.ways { display: grid; grid-template-columns: auto 1px 1fr; gap: clamp(18px, 3vw, 36px); align-items: center; }
+.ways > i { align-self: stretch; background: var(--line); }
+.paste label { display: block; font-size: .95rem; color: var(--dim); margin-bottom: 8px; }
+.paste div { display: flex; gap: 10px; }
+.paste input { flex: 1; min-width: 0; min-height: 52px; padding: 0 16px; background: var(--void); border: 1px solid #55534e; border-radius: 0; font: 400 1rem var(--f-mono); }
+.paste input::placeholder { color: #85827b; }
+.problem { margin: 16px 0 0; color: #ffb3a6; }
+.problem:empty { display: none; }
+.chosen { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; }
+.chosen code { font: 500 clamp(1.05rem, 2.4vw, 1.35rem) var(--f-mono); letter-spacing: .04em; }
+.chosen a, .link { color: var(--sun); text-decoration: underline; text-underline-offset: 4px; background: none; border: 0; padding: 8px 0; cursor: pointer; }
+
+/* the two ranks */
+.ranks { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.rank { --metal: #d5dee7; --bright: #ffffff; position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); border-top: 2px solid var(--metal); padding: clamp(20px, 3vw, 32px); background: radial-gradient(120% 70% at 50% 0, color-mix(in srgb, var(--metal) 11%, transparent), transparent 70%), #0c0c0f; }
+.rank.gold { --metal: #e9bf55; --bright: #ffe08a; }
+.rank h3 { margin: 0; font: 400 clamp(1.3rem, 2.6vw, 1.9rem)/1.2 var(--f-display); color: var(--metal); }
+.price { margin: 8px 0 22px; color: var(--dim); }
+.price b { font: 500 1.6rem/1 var(--f-body); color: var(--white); }
+.rank ul { list-style: none; margin: 22px 0 26px; padding: 0; display: grid; gap: 10px; }
+.rank li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
+.rank li svg { width: 20px; height: 20px; margin-top: 3px; fill: none; stroke: var(--metal); stroke-width: 1.8; }
+.rank .btn { margin-top: auto; }
+
+/* how it looks in the game: the same colours and words as the scoreboard and the player card there */
+.game { font-family: Inter, var(--f-body); font-size: .86rem; line-height: 1.3; background: #0e0f11; border: 1px solid #3d4044; border-radius: 6px; padding: 12px; color: #f4f5f7; }
+.game small { display: block; color: #adb2bb; font-size: .72rem; letter-spacing: .04em; margin-bottom: 8px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px; margin-bottom: 3px; border-left: 3px solid transparent; border-radius: 6px; }
+.row > span:not(.tag) { color: #adb2bb; }
+.row.paid { border-left-color: var(--metal); background: #24262a; }
+.row b { font-weight: 600; white-space: nowrap; }
+.tag { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.tag svg { width: 17px; height: 17px; fill: var(--bright); flex: none; }
+.card { margin-top: 10px; padding: 12px 16px; background: #24262a; border: 1px solid var(--metal); border-left-width: 3px; border-radius: 4px; }
+.card .tag { color: var(--bright); font-weight: 700; letter-spacing: .05em; font-size: .8rem; margin-bottom: 4px; }
+.card strong { display: block; font-size: 1.12rem; }
+.card span { color: #dfe6ee; }
+
+.thanks { border: 1px solid var(--sun); background: linear-gradient(120deg, #c8a46c26, transparent 70%), #0c0c0f; padding: clamp(22px, 4vw, 40px); }
+.thanks h2 { font-size: clamp(1.3rem, 3vw, 2rem); margin-bottom: 14px; }
+.thanks p { margin: 0 0 10px; max-width: 62ch; }
+kbd { font: 500 .95em var(--f-mono); border: 1px solid #55534e; padding: 2px 8px; }
+
+details { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; list-style: none; display: flex; align-items: center; min-height: 62px; gap: 15px; font-weight: 500; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font: 300 1.5rem/1 Arial; margin-left: auto; color: var(--dim); }
+details[open] > summary::after { content: "−"; color: var(--sun); }
+details p { margin: 0; padding-bottom: 22px; color: var(--dim); max-width: 70ch; }
+
+footer { margin-top: clamp(30px, 6vh, 70px); padding: 40px var(--gutter) 56px; border-top: 1px solid var(--line); color: var(--dust); font-size: .86rem; }
+footer p { margin: 0 0 8px; max-width: 86ch; }
+
+@media (max-width: 760px) {
+  .ranks { grid-template-columns: 1fr; }
+  .ways { grid-template-columns: 1fr; }
+  .ways > i { height: 1px; }
+  .nav ul a { letter-spacing: .08em; font-size: .64rem; }
+}
+@media (max-width: 420px) { .paste div { flex-direction: column; } .nav .hide-sm { display: none; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="badge" viewBox="0 0 24 24"><path d="M9.68 13.69 12 11.93l2.31 1.76-.88-2.85L15.75 9h-2.84L12 6.19 11.09 9H8.25l2.31 1.84-.88 2.85zM20 10c0-4.42-3.58-8-8-8s-8 3.58-8 8c0 2.03.76 3.87 2 5.28V23l6-2 6 2v-7.72c1.24-1.41 2-3.25 2-5.28zm-8-6c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6 2.69-6 6-6z"/></symbol>
+  <symbol id="tick" viewBox="0 0 20 20"><path d="m4 10.5 4 4 8-9"/></symbol>
+</svg>
+
+<nav class="nav" aria-label="Main">
+  <a href="../"><img src="../assets/squad.svg" width="786" height="200" alt="Squad Gaming, home page"></a>
+  <ul>
+    <li class="hide-sm"><a href="../#factions">Units</a></li>
+    <li><a href="../#updates">Updates</a></li>
+    <li><a href="../#join">Join</a></li>
+    <li><a href="./" aria-current="page">Support us</a></li>
+  </ul>
+</nav>
+
+<main>
+  <header class="top">
+    <div class="wrap">
+      <div class="label">Supporter ranks</div>
+      <h1>Support the server</h1>
+      <p class="lead">Our roleplay server for s&amp;box costs money every month. Supporters help pay for it and carry a silver or gold mark in the game. It’s only looks: nobody gets stronger by paying.</p>
+    </div>
+  </header>
+
+  <section id="thanks" hidden>
+    <div class="wrap thanks">
+      <h2>Thank you!</h2>
+      <p id="thanks-what">Your payment went through.</p>
+      <p><b>On the server right now?</b> If you came here from the game, your rank shows up within seconds. If not, type <kbd>/donate</kbd> in the chat once.</p>
+      <p><b>Not on the server?</b> Your rank is there when you join.</p>
+    </div>
+  </section>
+
+  <section id="account" aria-live="polite">
+    <div class="wrap">
+      <h2><span>1</span>Your Steam account</h2>
+      <p class="sub">The rank goes to this account.</p>
+      <div class="box">
+        <div class="ways" id="ask">
+          <a class="btn" id="steam" href="https://steamcommunity.com/openid/login">Sign in through Steam</a>
+          <i aria-hidden="true"></i>
+          <form class="paste" id="paste">
+            <label for="id">Or paste your SteamID64 or the link to your profile</label>
+            <div><input id="id" autocomplete="off" spellcheck="false" placeholder="7656119…"><button class="btn">Use it</button></div>
+          </form>
+        </div>
+        <div class="chosen" id="chosen" hidden>
+          <code id="who"></code>
+          <a id="profile" target="_blank" rel="noopener">Check that this is you ↗</a>
+          <button class="link" id="other" type="button">Use another account</button>
+        </div>
+        <p class="problem" id="problem" role="alert"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ranks">
+    <div class="wrap">
+      <h2><span>2</span>Your rank</h2>
+      <p class="sub">You pay every month until you cancel. After that the rank stays until the month you paid for is over.</p>
+      <div class="ranks">
+        <article class="rank silver">
+          <h3>Silver</h3>
+          <p class="price"><b>$5</b> a month</p>
+          <div class="game" aria-label="How Silver looks in the game" role="img">
+            <small>Scoreboard</small>
+            <div class="row"><b>CPL Marsh</b><span>Trooper</span></div>
+            <div class="row paid"><b>SGT Harrow</b><span class="tag"><svg><use href="#badge"/></svg>Silver Supporter</span></div>
+            <div class="row"><b>PVT Dune</b><span>Trooper</span></div>
+            <div class="card"><span class="tag"><svg><use href="#badge"/></svg>Silver Supporter</span><strong>SGT Harrow</strong><span>Sergeant · CT-4821 · 12h aboard</span></div>
+          </div>
+          <ul>
+            <li><svg><use href="#tick"/></svg>Silver edge and badge on the scoreboard</li>
+            <li><svg><use href="#tick"/></svg>Silver frame and badge on your player card</li>
+            <li><svg><use href="#tick"/></svg>All your characters have it</li>
+          </ul>
+          <a class="btn primary" data-tier="silver">Become a Silver Supporter</a>
+        </article>
+        <article class="rank gold">
+          <h3>Gold</h3>
+          <p class="price"><b>$10</b> a month</p>
+          <div class="game" aria-label="How Gold looks in the game" role="img">
+            <small>Scoreboard</small>
+            <div class="row"><b>CPL Marsh</b><span>Trooper</span></div>
+            <div class="row paid"><b>SGT Harrow</b><span class="tag"><svg><use href="#badge"/></svg>Gold Supporter</span></div>
+            <div class="row"><b>PVT Dune</b><span>Trooper</span></div>
+            <div class="card"><span class="tag"><svg><use href="#badge"/></svg>Gold Supporter</span><strong>SGT Harrow</strong><span>Sergeant · CT-4821 · 12h aboard</span></div>
+          </div>
+          <ul>
+            <li><svg><use href="#tick"/></svg>Gold edge and badge on the scoreboard</li>
+            <li><svg><use href="#tick"/></svg>Gold frame and badge on your player card</li>
+            <li><svg><use href="#tick"/></svg>All your characters have it</li>
+          </ul>
+          <a class="btn primary" data-tier="gold">Become a Gold Supporter</a>
+        </article>
+      </div>
+      <noscript><p class="problem">Please switch on JavaScript for this page. It sends your Steam account along with the payment, so the rank reaches you.</p></noscript>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Good to know</h2>
+      <details><summary>When do I get the rank?</summary><p>Within seconds if you came here from the game, or when you next join the server. If you’re already playing and nothing happens, type <kbd>/donate</kbd> in the chat once.</p></details>
+      <details id="cancel"><summary>How do I cancel or switch?</summary><p><a class="link" id="manage" target="_blank" rel="noopener" hidden>Open your subscription</a><span id="manage-soon">You get a link for that here as soon as the shop is open.</span><span id="manage-how" hidden> with the email address you paid with. There you can stop it, move between Silver and Gold or change your card.</span></p></details>
+      <details><summary>Who sees my card?</summary><p>Only Stripe, which handles the payment. We never see your card number. The game server only learns which Steam account pays for which rank.</p></details>
+      <details><summary>Can I give it to a friend?</summary><p>Yes. Paste the link to their Steam profile above instead of your own. You pay, they get the rank.</p></details>
+      <details><summary>Something went wrong with a payment</summary><p>Write to staff on <a href="https://discord.gg/ttjXHfeYaK" target="_blank" rel="noopener">our Discord</a> and we’ll sort it out.</p></details>
+      <details><summary>I’m under 18</summary><p>Ask the person whose card it is before you pay.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>You’re buying a cosmetic rank on a community server. It isn’t a donation to a charity and can’t be deducted from tax.</p>
+    <p>Squad Gaming is a fan community. Not affiliated with or endorsed by Facepunch Studios, Valve, Lucasfilm Ltd. or The Walt Disney Company.</p>
+  </div>
+</footer>
+
+<script>
+/* The three public links from Stripe. While they are empty the shop says it opens soon. */
+const SHOP = { silver: '', gold: '', manage: '' }
+
+const $ = id => document.getElementById(id)
+const asked = new URLSearchParams(location.search)
+
+/* the 17 digits of a personal Steam account, alone or in a profile link */
+const steamId = text => {
+  const id = /^\s*(?:(?:https?:\/\/)?(?:www\.)?steamcommunity\.com\/(?:profiles|openid\/id)\/)?(\d{17})\/?\s*$/.exec(text || '')?.[1]
+  return id && BigInt(id) > 76561197960265728n && BigInt(id) < 76561202255233024n ? id : null
+}
+
+const back = location.origin + location.pathname
+$('steam').href = 'https://steamcommunity.com/openid/login?' + new URLSearchParams({
+  'openid.ns': 'http://specs.openid.net/auth/2.0', 'openid.mode': 'checkid_setup', 'openid.return_to': back, 'openid.realm': location.origin,
+  'openid.identity': 'http://specs.openid.net/auth/2.0/identifier_select', 'openid.claimed_id': 'http://specs.openid.net/auth/2.0/identifier_select',
+})
+
+let account = null
+function use(id, problem = '') {
+  account = id
+  $('ask').hidden = !!id
+  $('chosen').hidden = !id
+  $('who').textContent = id || ''
+  $('profile').href = 'https://steamcommunity.com/profiles/' + (id || '')
+  $('problem').textContent = problem
+  for (const buy of document.querySelectorAll('[data-tier]')) {
+    const link = SHOP[buy.dataset.tier]
+    if (!link) { buy.textContent = 'Opens soon'; buy.setAttribute('aria-disabled', 'true'); buy.removeAttribute('href') }
+    else buy.href = id ? link + '?client_reference_id=' + id : '#account'
+  }
+}
+use(steamId(asked.get('steam')) || steamId(asked.get('openid.claimed_id')))
+if (account) history.replaceState(null, '', back + '?steam=' + account)
+
+$('paste').onsubmit = e => {
+  e.preventDefault()
+  const text = $('id').value, id = steamId(text)
+  use(id, id ? '' : /steamcommunity\.com\/id\//.test(text) ? 'That link has a name in it instead of the number we need. Sign in through Steam instead.'
+    : 'That isn’t a SteamID64. It’s a number with 17 digits that starts with 7656. Signing in through Steam finds it for you.')
+}
+$('other').onclick = () => { use(null); history.replaceState(null, '', back); $('id').value = ''; $('id').focus() }
+document.querySelectorAll('[data-tier]').forEach(buy => buy.addEventListener('click', () => {
+  if (SHOP[buy.dataset.tier] && !account) $('problem').textContent = 'First choose the Steam account that gets the rank.'
+}))
+
+if (asked.has('thanks')) {
+  const tier = { silver: 'Silver', gold: 'Gold' }[asked.get('thanks')]
+  if (tier) $('thanks-what').textContent = 'Your payment went through. You’re a ' + tier + ' Supporter now.'
+  $('thanks').hidden = false
+}
+if (SHOP.manage) {
+  $('manage').href = SHOP.manage
+  $('manage').hidden = $('manage-how').hidden = false
+  $('manage-soon').hidden = true
+}
+</script>
+</body>
+</html>
